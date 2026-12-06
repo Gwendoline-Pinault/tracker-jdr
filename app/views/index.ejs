@@ -8,9 +8,9 @@
     </header>
 
     <section class="homepage__main-section">
-      <% rpgFilesList.forEach(rpg => { %>
+      <% rpgFilesList.forEach((rpg, index) => { %>
         <a href="/campagne/<%= rpg.slug %>" class="link-card">
-          <h2 class="<%= rpg.slug %>-icon rpg-card bold text-xl lg:text-3xl" style="--campaign-main-color: <%= rpg['main-color'] %>; --campaign-background-color: <%= rpg['background-color'] %>; --campaign-hover-color: <%= rpg['hover-color'] %>; --campaign-background-image: url('<%= rpg['background-image'] %>')"><%= rpg.name %></h2>
+          <h2 class="campaign-icon campaign-card-<%= index %> rpg-card bold text-xl lg:text-3xl"><%= rpg.name %></h2>
         </a>
       <% }); %>
     </section>

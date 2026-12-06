@@ -5,7 +5,7 @@
   <div class="characterPage__main_sections-container">
     <section class="characterPage__main_stats-section">
       <h2 class="">Statistiques globales</h2>
-      <article class="<%= rpgData.slug %>-color characterPage__main_stats-section_article">
+      <article class="campaign-surface characterPage__main_stats-section_article">
         <p><b>Total de dés lancés :</b> <%= rpgData.stats[character].dicesList.length %></p>
         <p><b>Moyenne globale :</b> <%= rpgData.stats[character].globalAvg %></p>
         <p><b>Médiane globale :</b> <%= rpgData.stats[character].globalMedian %></p>
@@ -27,12 +27,12 @@
     <h2 class="text-2xl bold my-4">Liste détaillée des dés</h2>
 
     <!-- Liste des dés de 1 à 20 -->
-    <%- include('partials/dicesTable', {index: 0, counts, slug: rpgData.slug}) %>
+    <%- include('partials/dicesTable', {index: 0, counts, rpgData}) %>
     
     <% if (rpgData.diceSystem === 100) { %>
       <!-- Liste des dés de 21 à 100 -->
       <% for (let i=1; i < 5; i++) { %>
-        <%- include('partials/dicesTable', {index: i * 20, counts, slug: rpgData.slug }) %>
+        <%- include('partials/dicesTable', {index: i * 20, counts, rpgData }) %>
       <% } %>
     <% } %>
   </section>

@@ -1,8 +1,8 @@
-require('dotenv').config();
 const crypto = require('crypto');
 const fs = require('fs').promises;
 const path = require('path');
 const dataMapper = require('../models/datamapper');
+const { createCampaignThemeCss, createCampaignCardsCss } = require('../helpers/campaignThemeCss');
 const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 const mainController = {
@@ -10,6 +10,22 @@ const mainController = {
     const rpgFilesList = dataMapper.rpgFilesList();
 
     res.render('index.ejs', { rpgFilesList, pageType: "home" });
+  },
+  campaignThemeCss: (req, res) => {
+    const campaign = dataMapper.rpgFilesList().find(({ slug }) => slug === req.params.rpg);
+
+    if (!campaign) {
+      return res.sendStatus(404);
+    }
+
+    res.set('Cache-Control', 'no-cache');
+    res.type('text/css').send(createCampaignThemeCss(campaign));
+  },
+  campaignCardsCss: (req, res) => {
+    const rpgFilesList = dataMapper.rpgFilesList();
+
+    res.set('Cache-Control', 'no-cache');
+    res.type('text/css').send(createCampaignCardsCss(rpgFilesList));
   },
   rpgPage: async (req, res) => {
     const rpgSlug = req.params.rpg;
@@ -157,7 +173,7 @@ const mainController = {
     const form = req.body;
     const image = req.file;
     const colorPattern = /^#[0-9a-f]{6}$/i;
-    const colorFields = ["main-color", "background-color", "hover-color"];
+    const colorFields = ["mainColor", "backgroundColor", "hoverColor"];
 
     if (colorFields.some((field) => !colorPattern.test(form[field]))) {
       return res.status(400).send("Les couleurs doivent être au format hexadécimal #RRGGBB.");
@@ -170,13 +186,22 @@ const mainController = {
       return res.status(400).send("Veuillez importer un fichier PNG valide.");
     }
 
+    const [red, green, blue] = form.backgroundColor
+      .slice(1)
+      .match(/.{2}/g)
+      .map((channel) => parseInt(channel, 16));
+    const backgroundBrightness = (red * 299 + green * 587 + blue * 114) / 1000;
     const charactersArray = form.characters.split(", ");
     const backgroundFileName = `${crypto.randomUUID()}.png`;
     const backgroundImagePath = path.resolve('public/images', backgroundFileName);
 
     // new campaign file
     let campaignData = {...form, 
-      "background-image": `/static/images/${backgroundFileName}`,
+      backgroundImage: `/static/images/${backgroundFileName}`,
+      textColor: backgroundBrightness > 150 ? "rgb(27, 27, 27)" : "rgb(241, 249, 255)",
+      titleColor: form.mainColor,
+      articleBorderColor: form.mainColor,
+      buttonHoverColor: form.hoverColor,
       diceSystem: parseInt(form.diceSystem, 10), 
       characters: charactersArray,
       status: "En cours",

@@ -11,7 +11,7 @@
     "path": "^0.12.7"
   },
   "scripts": {
-    "start": "node index.js"
+    "start": "node --watch-path=app --watch-path=index.js index.js"
   },
   "type": "commonjs"
 }

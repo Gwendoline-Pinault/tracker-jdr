@@ -5,7 +5,7 @@
 <main class="new-game__main">
   <h1 class="new-game__main-title">Nouvelle partie</h1>
   
-  <form action="/add-game/<%= rpg %>" method="post" class="new-game__main-form <%= rpg %>-color">
+  <form action="/add-game/<%= rpg %>" method="post" class="new-game__main-form campaign-surface">
     <div class="mb-4">
       <label for="date">Date de la partie :</label>
       <input type="date" name="date" id="date" required class="bg-white text-black">
@@ -34,7 +34,7 @@
       </div>
     </section>
 
-    <button type="submit" class="button button-<%= rpg %> <%= rpg === "dernierepluie" && "button-submit-dernierepluie" %> form-button">Valider</button>
+    <button type="submit" class="button campaign-button <%= rpgData.submitColor ? 'campaign-submit' : '' %> form-button">Valider</button>
   </form>
 </main>
  

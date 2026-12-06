@@ -1,4 +1,4 @@
-require('dotenv').config()
+require('dotenv').config({ quiet: false });
 const express = require('express');
 const router = require('./app/router');
 const path = require('path');

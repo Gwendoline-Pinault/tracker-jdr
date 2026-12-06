@@ -648,17 +648,28 @@ a {
 
 .new-campaign__main {
   width: 100%;
-  height: 100%;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.new-campaign__main .new-campaign__title {
+  height: auto;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 12px clamp(12px, 4vw, 32px);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  text-align: center;
 }
 
 .new-campaign__form-section {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-grow: 1;
+  flex-grow: 0;
+  margin-top: clamp(1.6rem, 3vh, 2.4rem);
   width: 100%;
 }
 
@@ -880,8 +891,6 @@ _________________________________
   }
 
   .new-campaign__form-section {
-    flex-grow: 0;
-    margin-top: 5dvh;
     width: 80%;
   }
 
@@ -1021,7 +1030,6 @@ _________________________________
   }
 
   .new-campaign-form {
-    margin-top: 10dvh;
     width: 30%;
   }
 
@@ -1031,8 +1039,6 @@ _________________________________
   }
 
   .new-campaign__form-section {
-    flex-grow: 0;
-    margin-top: 2dvh;
     width: 100%;
   }
 

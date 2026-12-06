@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tracker JDR</title>
   <link rel="stylesheet" href="/static/css/style.css">
+  <% if (typeof pageType !== 'undefined' && pageType === 'home') { %>
+    <link rel="stylesheet" href="/themes/campaign-cards.css">
+  <% } %>
+  <% if (typeof rpgData !== 'undefined') { %>
+    <link rel="stylesheet" href="/campagne/<%= encodeURIComponent(rpgData.slug) %>/theme.css">
+  <% } %>
   <link rel="shortcut icon" href="/static/images/dice-icon.png" type="image/png">
   <script src="https://kit.fontawesome.com/b879ea0de7.js" crossorigin="anonymous"></script>
 </head>
-<body<% if (typeof rpgData !== 'undefined') { %> style="--campaign-main-color: <%= rpgData['main-color'] %>; --campaign-background-color: <%= rpgData['background-color'] %>; --campaign-hover-color: <%= rpgData['hover-color'] %>; --campaign-background-image: url('<%= rpgData['background-image'] %>')"<% } %>>
+<body>

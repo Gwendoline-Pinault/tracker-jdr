@@ -1,24 +1,24 @@
 <header class="page-header">
-  <section class="<%= rpgData.slug %>-color nav-section">
+  <section class="campaign-surface nav-section">
     <nav class="navbar">
-      <a href="/" class="nav-item button-<%= rpgData.slug %>">Accueil</a>
+      <a href="/" class="nav-item campaign-button">Accueil</a>
       <% rpgList.forEach(rpg => { %>
-        <a href="/campagne/<%= rpg.slug %>" class="nav-item button-<%= rpgData.slug %>"><%= rpg.shortName %></a>
+        <a href="/campagne/<%= rpg.slug %>" class="nav-item campaign-button"><%= rpg.shortName %></a>
       <% }); %>
     </nav>
   </section>
 
-  <section class="<%= rpgData.slug %>-icon nav-section">
+  <section class="campaign-icon nav-section">
     <% if (pageType === "character") { %>
       <h1 class="character-title">
         <% if (characterIndex > 0) { %>
-          <a href="/campagne/<%= rpgData.slug %>/details/<%= charactersList[characterIndex - 1] %>" class="<%=rpgData.slug%>-color" aria-label="Personnage précédent" title="Personnage précédent"><i class="fa-solid fa-chevron-left"></i></a>
+          <a href="/campagne/<%= rpgData.slug %>/details/<%= charactersList[characterIndex - 1] %>" class="campaign-surface" aria-label="Personnage précédent" title="Personnage précédent"><i class="fa-solid fa-chevron-left"></i></a>
         <% } else { %>
           <span class="button" aria-disabled="true"></span>
         <% } %>
         <%= pageTitle %>
         <% if (characterIndex >= 0 && characterIndex < charactersList.length - 1) { %>
-          <a href="/campagne/<%= rpgData.slug %>/details/<%= charactersList[characterIndex + 1] %>" class="<%=rpgData.slug%>-color" aria-label="Personnage suivant" title="Personnage suivant"><i class="fa-solid fa-chevron-right"></i></i></a>
+          <a href="/campagne/<%= rpgData.slug %>/details/<%= charactersList[characterIndex + 1] %>" class="campaign-surface" aria-label="Personnage suivant" title="Personnage suivant"><i class="fa-solid fa-chevron-right"></i></a>
         <% } else { %>
           <span class="button" aria-disabled="true"></span>
         <% } %>

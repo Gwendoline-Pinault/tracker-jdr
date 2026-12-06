@@ -16,9 +16,11 @@ const uploadCampaignImage = multer({
       && path.extname(file.originalname).toLowerCase() === '.png';
     callback(null, isPng);
   }
-}).single('background-image');
+}).single('backgroundImage');
 
 router.get('/', mainController.home);
+router.get('/themes/campaign-cards.css', mainController.campaignCardsCss);
+router.get('/campagne/:rpg/theme.css', mainController.campaignThemeCss);
 router.get('/campagne/:rpg', mainController.rpgPage);
 router.get('/campagne/:rpg/details/:character', mainController.characterPage);
 

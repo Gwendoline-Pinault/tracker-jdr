@@ -6,8 +6,8 @@
   <section class="rpgPage__main_pj-recap" id="<%= rpgData.slug %>-recap-section">
     <!-- Liste des statistiques globales des personnages -->
     <% rpgData.characters.forEach(character => { %>
-      <article id="<%= character %>" class="rpgPage__main_pj-recap_article <%= rpgData.slug %>-color">
-        <a href="/campagne/<%= rpgData.slug %>/details/<%= character %>" type="button" class="more-info-btn button-<%= rpgData.slug %>">
+      <article id="<%= character %>" class="rpgPage__main_pj-recap_article campaign-surface">
+        <a href="/campagne/<%= rpgData.slug %>/details/<%= character %>" type="button" class="more-info-btn campaign-button">
           <img class="btn-icon" src="/static/images/plus-btn.png" alt="+">
         </a>
 
@@ -36,8 +36,8 @@
     <!-- Bouton d'ajout de partie -->
     <% if (rpgData.status === "En cours") { %>
       <div class="flex-row-center">
-        <a href="/campagne/<%= rpgData.slug %>/nouveau-personnage" class="button button-<%= rpgData.slug %> <%= rpgData.slug %>-color-light">Ajouter personnage</a>
-        <a href="/campagne/<%= rpgData.slug %>/nouvelle-partie" class="button button-<%= rpgData.slug %> <%= rpgData.slug %>-color">Ajouter partie</a>
+        <a href="/campagne/<%= rpgData.slug %>/nouveau-personnage" class="button campaign-button <%= rpgData.lightButtonColor ? 'campaign-light-button' : '' %>">Ajouter personnage</a>
+        <a href="/campagne/<%= rpgData.slug %>/nouvelle-partie" class="button campaign-button campaign-surface">Ajouter partie</a>
       </div>
     <% } %>
   </div>
@@ -45,8 +45,8 @@
   <section class="rpgPage__main_games-section" id="<%= rpgData.slug %>-stats-section">
     <!-- Liste des parties -->
     <% for (const [date, game] of Object.entries(rpgData.games)) { %>
-      <article class="<%= rpgData.slug %>-article" id="<%= date %>">
-        <h3 class="<%= rpgData.slug %>-color-title rpgPage__main_games-section_article-title">Partie du <%= date %></h3>
+      <article class="campaign-article" id="<%= date %>">
+        <h3 class="campaign-title rpgPage__main_games-section_article-title">Partie du <%= date %></h3>
         
         <div class="rpgPage__main_games-section_article-container">
           <% rpgData.characters.forEach(character => { %>
