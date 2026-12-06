@@ -173,7 +173,7 @@ const mainController = {
     const form = req.body;
     const image = req.file;
     const colorPattern = /^#[0-9a-f]{6}$/i;
-    const colorFields = ["mainColor", "backgroundColor", "hoverColor"];
+    const colorFields = ["mainColor", "lightColor", "darkColor", "hoverColor"];
 
     if (colorFields.some((field) => !colorPattern.test(form[field]))) {
       return res.status(400).send("Les couleurs doivent être au format hexadécimal #RRGGBB.");
@@ -186,11 +186,6 @@ const mainController = {
       return res.status(400).send("Veuillez importer un fichier PNG valide.");
     }
 
-    const [red, green, blue] = form.backgroundColor
-      .slice(1)
-      .match(/.{2}/g)
-      .map((channel) => parseInt(channel, 16));
-    const backgroundBrightness = (red * 299 + green * 587 + blue * 114) / 1000;
     const charactersArray = form.characters.split(", ");
     const backgroundFileName = `${crypto.randomUUID()}.png`;
     const backgroundImagePath = path.resolve('public/images', backgroundFileName);
@@ -198,10 +193,6 @@ const mainController = {
     // new campaign file
     let campaignData = {...form, 
       backgroundImage: `/static/images/${backgroundFileName}`,
-      textColor: backgroundBrightness > 150 ? "rgb(27, 27, 27)" : "rgb(241, 249, 255)",
-      titleColor: form.mainColor,
-      articleBorderColor: form.mainColor,
-      buttonHoverColor: form.hoverColor,
       diceSystem: parseInt(form.diceSystem, 10), 
       characters: charactersArray,
       status: "En cours",

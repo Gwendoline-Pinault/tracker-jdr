@@ -173,7 +173,6 @@ a {
   width: 100%;
   height: 100px;
   text-transform: uppercase;
-  text-shadow: 2px 2px 4px var(--secondary-hover);
   color: var(--text-light);
   display: flex;
   align-items: center;
@@ -466,8 +465,6 @@ a {
 .rpgPage__main_games-section_article-title {
   padding: 5px;
   border-radius: 3px 3px 0 0;
-  color: var(--text-light);
-  text-shadow: 2px 2px 4px var(--text-dark);
   font-weight: bold;
   margin: 0;
   padding-left: 30px;

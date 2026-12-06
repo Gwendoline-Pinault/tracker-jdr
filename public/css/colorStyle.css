@@ -73,7 +73,7 @@
   border-radius: 5px;
 }
 
-.campaign-button:hover {
+.campaign-button:hover, .campaign-dark-button:hover {
   border-width: 2px;
   border-style: solid;
 }

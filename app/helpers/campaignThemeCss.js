@@ -13,6 +13,39 @@ const getColor = (theme, property) => {
   return value;
 };
 
+const getRgbChannels = (color) => {
+  if (color.startsWith('#')) {
+    let hex = color.slice(1);
+
+    if (hex.length === 4 || hex.length === 8) {
+      hex = hex.slice(0, -1 * (hex.length === 4 ? 1 : 2));
+    }
+
+    if (hex.length === 3) {
+      hex = [...hex].map((channel) => `${channel}${channel}`).join('');
+    }
+
+    if (hex.length === 6) {
+      return hex.match(/.{2}/g).map((channel) => parseInt(channel, 16));
+    }
+  }
+
+  const rgbMatch = color.match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})(?:\s*,\s*(?:\d+(?:\.\d+)?|\.\d+))?\s*\)$/i);
+
+  if (rgbMatch) {
+    return rgbMatch.slice(1, 4).map(Number);
+  }
+
+  throw new TypeError('Unable to determine text contrast for campaign theme.');
+};
+
+const getContrastingTextVariable = (backgroundColor) => {
+  const [red, green, blue] = getRgbChannels(backgroundColor);
+  const brightness = (red * 299 + green * 587 + blue * 114) / 1000;
+
+  return brightness > 150 ? 'var(--text-dark)' : 'var(--text-light)';
+};
+
 const getBackgroundImage = (theme) => {
   const value = theme.backgroundImage;
 
@@ -41,45 +74,39 @@ const createCampaignThemeCss = (theme) => {
     throw new TypeError('Invalid articleMarginBottom in campaign theme.');
   }
 
+  const mainColor = getColor(theme, 'mainColor');
+  const hoverColor = getColor(theme, 'hoverColor');
+  const darkColor = getColor(theme, 'darkColor');
+  const lightColor = getColor(theme, 'lightColor');
+
   const rules = [
     `.campaign-surface {
-      background-color: ${getColor(theme, 'backgroundColor')};
-      color: ${getColor(theme, 'textColor')};
+      background-color: ${mainColor};
+      color: ${getContrastingTextVariable(mainColor)};
     }`,
-        `.campaign-icon {
+    `.campaign-icon {
       background-image: url("${getBackgroundImage(theme)}");
       background-position: ${getBackgroundPosition(theme)};
     }`,
-        `.campaign-title {
-      background-color: ${getColor(theme, 'titleColor')};
+    `.campaign-title {
+      background-color: ${mainColor};
+      color: ${getContrastingTextVariable(mainColor)};
     }`,
-        `.campaign-article {
-      border-color: ${getColor(theme, 'articleBorderColor')};${articleMarginBottom ? `
+    `.campaign-article {
+      border-color: ${mainColor};${articleMarginBottom ? `
       margin-bottom: ${articleMarginBottom};` : ''}
     }`,
-        `.campaign-button:hover {
-      border-color: ${getColor(theme, 'buttonHoverColor')};
-    }`
-  ];
-
-  if (theme.lightButtonColor !== undefined) {
-    rules.push(`.campaign-light-button {
-      background-color: ${getColor(theme, 'lightButtonColor')};
-      color: var(--text-dark);
-    }
-
-    .campaign-light-button:hover {
-      border-color: ${getColor(theme, 'lightButtonHoverColor')};
-    }`);
-  }
-
-  if (theme.submitColor !== undefined) {
-    rules.push(`.campaign-submit {
-      background-color: ${getColor(theme, 'submitColor')};
+    `.campaign-button:hover {
+      border-color: ${hoverColor};
+    }`,
+    `.campaign-dark-button {
+      background-color: ${darkColor};
       color: var(--text-light);
-      margin-top: 5px;
-    }`);
-  }
+    }`,
+    `.campaign-dark-button:hover {
+      border-color: ${lightColor};
+    }`,
+  ];
 
   return `${rules.join('\n\n')}\n`;
 };

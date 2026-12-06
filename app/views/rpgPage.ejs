@@ -36,7 +36,7 @@
     <!-- Bouton d'ajout de partie -->
     <% if (rpgData.status === "En cours") { %>
       <div class="flex-row-center">
-        <a href="/campagne/<%= rpgData.slug %>/nouveau-personnage" class="button campaign-button <%= rpgData.lightButtonColor ? 'campaign-light-button' : '' %>">Ajouter personnage</a>
+        <a href="/campagne/<%= rpgData.slug %>/nouveau-personnage" class="button campaign-dark-button">Ajouter personnage</a>
         <a href="/campagne/<%= rpgData.slug %>/nouvelle-partie" class="button campaign-button campaign-surface">Ajouter partie</a>
       </div>
     <% } %>
