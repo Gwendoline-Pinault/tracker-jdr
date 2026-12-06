@@ -120,10 +120,8 @@ const dataMapper = {
    * @param {object} fileData 
    * @param {string} slug 
    */
-  createGameFile: (fileData, slug) => {
-    fs.writeFile(`data/rpgData/${slug}.json`, JSON.stringify(fileData, null, 2), function (err) {
-      if (err) throw err;
-    });
+  createGameFile: async (fileData, slug) => {
+    await fs.promises.writeFile(`data/rpgData/${slug}.json`, JSON.stringify(fileData, null, 2));
     
     console.info('File created.');
   },

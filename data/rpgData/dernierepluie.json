@@ -2,6 +2,10 @@
   "name": "La dernière pluie",
   "shortName": "Dernière pluie",
   "slug": "dernierepluie",
+  "background-image": "/static/images/dernierepluie.png",
+  "main-color": "rgb(37, 33, 59)",
+  "background-color": "rgb(37, 33, 59)",
+  "hover-color": "rgb(121, 99, 161)",
   "characters": [
     "Anthony",
     "Clarissa",

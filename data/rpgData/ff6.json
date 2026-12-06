@@ -2,6 +2,10 @@
   "name": "Final Fantasy VI",
   "shortName": "FFVI",
   "slug": "ff6",
+  "background-image": "/static/images/ff6.png",
+  "main-color": "#823339",
+  "background-color": "#cb3340",
+  "hover-color": "#353334",
   "characters": [
     "Celes",
     "Edgar",

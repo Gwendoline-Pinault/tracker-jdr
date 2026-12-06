@@ -2,6 +2,10 @@
   "name": "Aria",
   "shortName": "Aria",
   "slug": "aria",
+  "background-image": "/static/images/aria.png",
+  "main-color": "rgb(175, 86, 62)",
+  "background-color": "rgb(235, 164, 145)",
+  "hover-color": "rgba(223, 145, 123, 0.7)",
   "characters": [
     "Artyom",
     "Efard",

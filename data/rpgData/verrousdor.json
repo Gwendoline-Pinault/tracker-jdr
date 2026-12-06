@@ -2,6 +2,10 @@
   "name": "Les Clés des Verrous d'Or",
   "shortName": "Verrous d'Or",
   "slug": "verrousdor",
+  "background-image": "/static/images/verrousdor.png",
+  "main-color": "rgb(118, 92, 43)",
+  "background-color": "rgb(153, 123, 68)",
+  "hover-color": "rgb(90, 71, 35)",
   "characters": [
     "Lysandrelle",
     "Phil",

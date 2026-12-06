@@ -57,13 +57,14 @@
 }
 
 /* BASE COMMUNE */
-.aria-icon, .coleredesjustes-icon, .poudlard-icon, .goldensun-icon, .verrousdor-icon .dernierepluie-icon, .eveilseigneursdesrunes-icon, .ff6-icon {
+.aria-icon, .coleredesjustes-icon, .poudlard-icon, .goldensun-icon, .verrousdor-icon, .dernierepluie-icon, .eveilseigneursdesrunes-icon, .ff6-icon {
   text-align: center;
   background-position: center;
   background-size: cover;
+  background-image: var(--campaign-background-image);
  }
 
-.aria-article, .coleredesjustes-article, .poudlard-article, .goldensun-article, .verrousdor-article .dernierepluie-article, .eveilseigneursdesrunes-article, .ff6-article {
+.aria-article, .coleredesjustes-article, .poudlard-article, .goldensun-article, .verrousdor-article, .dernierepluie-article, .eveilseigneursdesrunes-article, .ff6-article {
   border-radius: 5px;
   text-decoration: none;
 }
@@ -76,43 +77,39 @@
 /* ------------------------------------------------
                       ARIA                      
  ------------------------------------------------ */
-.aria-icon {
-  background-image: url("/static/images/aria.png");
-}
-
 .aria-btn:hover {
-  box-shadow: inset 0 0 5px var(--aria);
+  box-shadow: inset 0 0 5px var(--campaign-main-color);
 }
 
 .button-aria:hover {
-  border: 2px solid var(--aria);
+  border: 2px solid var(--campaign-main-color);
 }
 
 .aria-color {
-  background-color: var(--aria-light);
+  background-color: var(--campaign-background-color);
   color: var(--text-dark);
 }
 
 .aria-hover {
-  box-shadow: 0 0 10px 6px var(--aria-dark);
-  background-color: var(--aria-dark);
+  box-shadow: 0 0 10px 6px var(--campaign-hover-color);
+  background-color: var(--campaign-hover-color);
 }
 
 .aria-hover:hover {
-  box-shadow: 0 0 10px 5px var(--aria-dark);
+  box-shadow: 0 0 10px 5px var(--campaign-hover-color);
 }
 
 .aria-button {
-  background-color: var(--aria);
+  background-color: var(--campaign-main-color);
   color: var(--text-light);
 }
 
 .aria-color-title {
-  background-color: var(--aria);
+  background-color: var(--campaign-main-color);
 }
 
 .aria-article {
-  border: 1px solid var(--aria);
+  border: 1px solid var(--campaign-main-color);
   margin-bottom: 20px;
 }
 
@@ -121,43 +118,39 @@
                       GOLDEN SUN                      
  ------------------------------------------------ */
 
-.goldensun-icon {
-  background-image: url("/static/images/goldensun.png"); 
-}
-
 .goldensun-btn:hover {
-  box-shadow: inset 0 0 5px var(--goldensun-dark);
+  box-shadow: inset 0 0 5px var(--campaign-hover-color);
 }
 
 .button-goldensun:hover {
-  border: 2px solid var(--goldensun-dark);
+  border: 2px solid var(--campaign-hover-color);
 }
 
 .goldensun-color {
-  background-color: var(--goldensun);
+  background-color: var(--campaign-main-color);
   color: var(--text-dark);
 }
 
 .goldensun-hover {
-  box-shadow: 0 0 10px 6px var(--goldensun-hover);
-  background-color: var(--goldensun);
+  box-shadow: 0 0 10px 6px var(--campaign-hover-color);
+  background-color: var(--campaign-main-color);
 }
 
 .goldensun-hover:hover {
-  box-shadow: 0 0 10px 5px var(--goldensun);
+  box-shadow: 0 0 10px 5px var(--campaign-main-color);
 }
 
 .goldensun-button {
-  background-color: var(--goldensun);
+  background-color: var(--campaign-main-color);
   color: var(--text-dark);
 }
 
 .goldensun-color-title {
-  background-color: var(--goldensun);
+  background-color: var(--campaign-main-color);
 }
 
 .goldensun-article {
-  border: 1px solid var(--goldensun-dark);
+  border: 1px solid var(--campaign-hover-color);
   margin-bottom: 20px;
 }
 
@@ -165,26 +158,22 @@
                       POUDLARD                      
  ------------------------------------------------ */
 
-.poudlard-icon {
-  background-image: url("/static/images/poudlard.png"); 
-}
-
 .poudlard-btn:hover {
-  box-shadow: inset 0 0 5px var(--poudlard);
+  box-shadow: inset 0 0 5px var(--campaign-main-color);
 }
 
 .button-poudlard:hover {
-  border: 2px solid var(--poudlard-light);
+  border: 2px solid var(--campaign-background-color);
 }
 
 .poudlard-color {
-  background-color: var(--poudlard);
+  background-color: var(--campaign-main-color);
   color: var(--text-light);
 }
 
 .poudlard-hover {
-  box-shadow: 0 0 10px 6px var(--poudlard);
-  background-color: var(--poudlard);
+  box-shadow: 0 0 10px 6px var(--campaign-main-color);
+  background-color: var(--campaign-main-color);
 }
 
 .poudlard-hover:hover {
@@ -192,187 +181,179 @@
 }
 
 .poudlard-button {
-  background-color: var(--poudlard);
+  background-color: var(--campaign-main-color);
   color: var(--text-light);
 }
 
 .poudlard-article {
-  border: 1px solid var(--poudlard);
+  border: 1px solid var(--campaign-main-color);
   margin-bottom: 20px;
 }
 
 .poudlard-color-title {
-  background-color: var(--poudlard);
+  background-color: var(--campaign-main-color);
 }
 
 /* ------------------------------------------------
                       coleredesjustes                      
  ------------------------------------------------ */
 
-.coleredesjustes-icon {
-  background-image: url("/static/images/coleredesjustes.png"); 
-}
-
 .coleredesjustes-btn:hover {
-  box-shadow: inset 0 0 5px var(--coleredesjustes);
+  box-shadow: inset 0 0 5px var(--campaign-main-color);
 }
 
 .button-coleredesjustes:hover {
-  border: 2px solid var(--coleredesjustes);
+  border: 2px solid var(--campaign-main-color);
 }
 
 .coleredesjustes-color {
-  background-color: var(--coleredesjustes-light);
+  background-color: var(--campaign-background-color);
   color: var(--text-light);
 }
 
 .coleredesjustes-hover {
-  box-shadow: 0 0 10px 6px var(--coleredesjustes-dark);
-  background-color: var(--coleredesjustes-dark);
+  box-shadow: 0 0 10px 6px var(--campaign-hover-color);
+  background-color: var(--campaign-hover-color);
 }
 
 .coleredesjustes-hover:hover {
-  box-shadow: 0 0 10px 5px var(--coleredesjustes-light);
+  box-shadow: 0 0 10px 5px var(--campaign-background-color);
 }
 
 .coleredesjustes-button {
-  background-color: var(--coleredesjustes);
+  background-color: var(--campaign-main-color);
   color: var(--text-light);
 }
 
 .coleredesjustes-article {
-  border: 1px solid var(--coleredesjustes);
+  border: 1px solid var(--campaign-main-color);
 }
 
 .coleredesjustes-color-title {
-  background-color: var(--coleredesjustes-light);
+  background-color: var(--campaign-background-color);
 }
 
 /* ------------------------------------------------
               Les clés des Verrous d'Or                      
  ------------------------------------------------ */
 .verrousdor-icon {
-  background-image: url("/static/images/verrousdor.png"); 
   background-position: top;
  }
 
 .button-verrousdor:hover {
-  border: 2px solid var(--verrousdor-dark);
+  border: 2px solid var(--campaign-hover-color);
 }
 
 .verrousdor-color {
-  background-color: var(--verrousdor);
+  background-color: var(--campaign-main-color);
   color: var(--text-light);
 }
 
 .verrousdor-article {
-  border: 1px solid var(--verrousdor);
+  border: 1px solid var(--campaign-main-color);
   border-radius: 5px;
 }
 
 .verrousdor-color-title {
-  background-color: var(--verrousdor);
+  background-color: var(--campaign-main-color);
 }
 
 /* ------------------------------------------------
               La Dernière pluie                      
  ------------------------------------------------ */
 .dernierepluie-icon {
-  background-image: url("/static/images/dernierepluie.png");
   background-position: center;
  }
 
 .button-submit-dernierepluie {
-  background-color: var(--dernierepluie-hover);
+  background-color: var(--campaign-hover-color);
   color: var(--text-light);
   margin-top: 5px;
 }
 
 .button-dernierepluie:hover {
-  border: 2px solid var(--dernierepluie-hover);
+  border: 2px solid var(--campaign-hover-color);
 }
 
 .dernierepluie-color {
-  background-color: var(--dernierepluie);
+  background-color: var(--campaign-main-color);
   color: var(--text-light);
 }
 
 .dernierepluie-article {
-  border: 1px solid var(--dernierepluie);
+  border: 1px solid var(--campaign-main-color);
   border-radius: 5px;
 }
 
 .dernierepluie-color-title {
-  background-color: var(--dernierepluie);
+  background-color: var(--campaign-main-color);
 }
 
 /* ------------------------------------------------
           L'éveil des seigneurs des runes                     
  ------------------------------------------------ */
 .eveilseigneursdesrunes-icon {
-  background-image: url("/static/images/eveilseigneursdesrunes.png");
   background-position: center;
  }
 
 .button-submit-eveilseigneursdesrunes {
-  background-color: var(--eveilseigneursdesrunes-light);
+  background-color: var(--campaign-background-color);
   color: var(--text-light);
   margin-top: 5px;
 }
 
 .button-eveilseigneursdesrunes:hover {
-  border: 2px solid var(--eveilseigneursdesrunes-light);
+  border: 2px solid var(--campaign-hover-color);
 }
 
 .eveilseigneursdesrunes-color {
-  background-color: var(--eveilseigneursdesrunes);
+  background-color: var(--campaign-main-color);
   color: var(--text-light);
 }
 
 .eveilseigneursdesrunes-color-light {
-  background-color: var(--eveilseigneursdesrunes-light);
+  background-color: var(--campaign-background-color);
   color: var(--text-dark);
 }
 
 .eveilseigneursdesrunes-color-light:hover {
-  border: 2px solid var(--eveilseigneursdesrunes);
+  border: 2px solid var(--campaign-main-color);
 }
 
 .eveilseigneursdesrunes-article {
-  border: 1px solid var(--eveilseigneursdesrunes);
+  border: 1px solid var(--campaign-main-color);
 }
 
 .eveilseigneursdesrunes-color-title {
-  background-color: var(--eveilseigneursdesrunes);
+  background-color: var(--campaign-main-color);
 }
 
 /* ------------------------------------------------
                     FFVI                      
  ------------------------------------------------ */
 .ff6-icon {
-  background-image: url("/static/images/ff6.png");
   background-position: center;
 }
 
 .button-submit-ff6 {
-  background-color: var(--ff6);
+  background-color: var(--campaign-main-color);
   color: var(--text-light);
   margin-top: 5px;
 }
 
 .button-ff6:hover {
-  border: 2px solid var(--ff6);
+  border: 2px solid var(--campaign-hover-color);
 }
 
 .ff6-color {
-  background-color: var(--ff6-light);
+  background-color: var(--campaign-background-color);
   color: var(--text-light);
 }
 
 .ff6-article {
-  border: 1px solid var(--ff6-light);
+  border: 1px solid var(--campaign-background-color);
 }
 
 .ff6-color-title {
-  background-color: var(--ff6-light);
+  background-color: var(--campaign-background-color);
 }

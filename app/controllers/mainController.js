@@ -1,5 +1,9 @@
 require('dotenv').config();
+const crypto = require('crypto');
+const fs = require('fs').promises;
+const path = require('path');
 const dataMapper = require('../models/datamapper');
+const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 const mainController = {
   home: (req, res) => {
@@ -150,11 +154,29 @@ const mainController = {
     res.render('newCampaignPage');
   },
   addNewRpg: async (req, res) => {
-    const form = await req.body;
+    const form = req.body;
+    const image = req.file;
+    const colorPattern = /^#[0-9a-f]{6}$/i;
+    const colorFields = ["main-color", "background-color", "hover-color"];
+
+    if (colorFields.some((field) => !colorPattern.test(form[field]))) {
+      return res.status(400).send("Les couleurs doivent être au format hexadécimal #RRGGBB.");
+    }
+
+    if (!image
+      || image.mimetype !== 'image/png'
+      || path.extname(image.originalname).toLowerCase() !== '.png'
+      || !image.buffer.subarray(0, pngSignature.length).equals(pngSignature)) {
+      return res.status(400).send("Veuillez importer un fichier PNG valide.");
+    }
+
     const charactersArray = form.characters.split(", ");
+    const backgroundFileName = `${crypto.randomUUID()}.png`;
+    const backgroundImagePath = path.resolve('public/images', backgroundFileName);
 
     // new campaign file
     let campaignData = {...form, 
+      "background-image": `/static/images/${backgroundFileName}`,
       diceSystem: parseInt(form.diceSystem, 10), 
       characters: charactersArray,
       status: "En cours",
@@ -172,7 +194,14 @@ const mainController = {
       };
     });
 
-    dataMapper.createGameFile(campaignData, form.slug);
+    await fs.writeFile(backgroundImagePath, image.buffer, { flag: 'wx' });
+
+    try {
+      await dataMapper.createGameFile(campaignData, form.slug);
+    } catch (error) {
+      await fs.unlink(backgroundImagePath);
+      throw error;
+    }
 
     res.redirect('/');
   },

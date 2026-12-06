@@ -2,6 +2,10 @@
   "name": "L'éveil des Seigneurs des Runes",
   "shortName": "Seigneurs des Runes",
   "slug": "eveilseigneursdesrunes",
+  "background-image": "/static/images/eveilseigneursdesrunes.png",
+  "main-color": "rgba(106, 12, 2, 1)",
+  "background-color": "rgb(241, 71, 49)",
+  "hover-color": "rgb(241, 71, 49)",
   "characters": [
     "Amber",
     "Daurwan",
