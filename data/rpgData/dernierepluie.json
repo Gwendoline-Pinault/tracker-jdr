@@ -80,7 +80,7 @@
       ]
     },
     "Clarissa": {
-      "globalMedian": 14,
+      "globalMedian": 13,
       "globalAvg": 12,
       "globalSuccess": 0,
       "globalFail": 1,
@@ -94,14 +94,18 @@
         4,
         6,
         7,
+        7,
         8,
         10,
         10,
         11,
         11,
         11,
+        11,
+        12,
         12,
         13,
+        14,
         14,
         14,
         15,
@@ -126,9 +130,10 @@
     "Ethan": {
       "globalMedian": 9,
       "globalAvg": 10,
-      "globalSuccess": 4,
+      "globalSuccess": 5,
       "globalFail": 1,
       "dicesList": [
+        1,
         1,
         1,
         1,
@@ -136,8 +141,12 @@
         2,
         2,
         3,
+        3,
         4,
         4,
+        5,
+        5,
+        5,
         5,
         6,
         6,
@@ -149,14 +158,18 @@
         8,
         8,
         8,
+        8,
         9,
         9,
         10,
         10,
         10,
         11,
+        11,
         13,
         13,
+        14,
+        14,
         14,
         14,
         15,
@@ -165,6 +178,7 @@
         16,
         16,
         16,
+        17,
         17,
         18,
         18,
@@ -175,7 +189,7 @@
       ]
     },
     "Jay": {
-      "globalMedian": 9,
+      "globalMedian": 8,
       "globalAvg": 10,
       "globalSuccess": 3,
       "globalFail": 2,
@@ -196,11 +210,14 @@
         5,
         6,
         6,
+        6,
+        7,
         7,
         7,
         7,
         8,
         9,
+        10,
         10,
         11,
         12,
@@ -224,15 +241,23 @@
       ]
     },
     "Phil": {
-      "globalMedian": 6,
-      "globalAvg": 10,
+      "globalMedian": 12,
+      "globalAvg": 12,
       "globalSuccess": 1,
-      "globalFail": 0,
+      "globalFail": 1,
       "dicesList": [
         1,
         6,
+        10,
+        10,
+        11,
         12,
-        19
+        12,
+        13,
+        14,
+        17,
+        19,
+        20
       ]
     }
   },
@@ -755,6 +780,72 @@
         "median": 6,
         "success": 1,
         "fail": 0
+      }
+    },
+    "11/12/2026": {
+      "Anthony": {
+        "dices": [],
+        "average": null,
+        "median": null,
+        "success": 0,
+        "fail": 0
+      },
+      "Clarissa": {
+        "dices": [
+          11,
+          14,
+          7,
+          12
+        ],
+        "average": 11,
+        "median": 11,
+        "success": 0,
+        "fail": 0
+      },
+      "Ethan": {
+        "dices": [
+          1,
+          14,
+          5,
+          17,
+          8,
+          11,
+          14,
+          3,
+          5,
+          5
+        ],
+        "average": 8,
+        "median": 5,
+        "success": 1,
+        "fail": 0
+      },
+      "Jay": {
+        "dices": [
+          10,
+          6,
+          7
+        ],
+        "average": 8,
+        "median": 7,
+        "success": 0,
+        "fail": 0
+      },
+      "Phil": {
+        "dices": [
+          10,
+          13,
+          11,
+          12,
+          20,
+          17,
+          10,
+          14
+        ],
+        "average": 13,
+        "median": 12,
+        "success": 0,
+        "fail": 1
       }
     }
   }
