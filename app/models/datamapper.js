@@ -36,21 +36,14 @@ const dataMapper = {
     return rpgFile;
   },
   orderedGamesList: (rpgData) => {
-    const gamesList = rpgData.games;
-    const newList = {};
-    const orderDates = []; 
+    return Object.fromEntries(
+      Object.entries(rpgData.games).sort(([dateA], [dateB]) => {
+        const [dayA, monthA, yearA] = dateA.split('/').map(Number);
+        const [dayB, monthB, yearB] = dateB.split('/').map(Number);
 
-    // crée un tableau des dates pour les trier par ordre inverse
-    Object.keys(gamesList).map((date) => {
-      orderDates.unshift(date);
-    });
-    
-    // crée le nouvel objet avec les dates inversées
-    orderDates.forEach(date => {
-      newList[date] = gamesList[date];
-    });
-
-    return newList;
+        return Date.UTC(yearB, monthB - 1, dayB) - Date.UTC(yearA, monthA - 1, dayA);
+      })
+    );
   },
   formatDices: (dicesArr) => {
     const dicesStr = dicesArr.trim().split(",");

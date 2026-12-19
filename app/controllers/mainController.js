@@ -129,6 +129,7 @@ const mainController = {
     // ajoute la partie au fichier de sauvegarde
     const gameFile = rpgData;
     gameFile.games[date] = game;
+    gameFile.games = dataMapper.orderedGamesList(gameFile);
 
     // met à jour les statistiques globales
     characters.forEach(character => {
